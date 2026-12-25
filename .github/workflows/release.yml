@@ -69,7 +69,7 @@ jobs:
           cp metainfo/io.github.waylyrics.Waylyrics.gschema.xml "$TAR_DIR/share/glib-2.0/schemas/"
           glib-compile-schemas "$TAR_DIR/share/glib-2.0/schemas"
           tar -czf "lexlyrics-v${VERSION}-linux-x86_64.tar.gz" -C /tmp "lexlyrics-v${VERSION}-linux-x86_64"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: linux-packages
           path: |
@@ -118,7 +118,7 @@ jobs:
           glib-compile-schemas "$STAGE/share/glib-2.0/schemas"
           cp -r contrib README.md LICENSE "$STAGE/"
           zip -qr "${STAGE}.zip" "$STAGE"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows-package
           path: lexlyrics-*-windows-x86_64.zip
